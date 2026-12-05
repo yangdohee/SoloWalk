@@ -384,7 +384,12 @@ SoloWalk/
 │   ├── choose_route.html        # 목적지 선택 화면
 │   ├── walk.html                # 이동·보호자·미리보기 공통 템플릿
 │   └── guardian_profile.html    # 어르신 프로필
-└── README.md
+├── images/                     # README 설명용 스크린샷
+├── videos/                     # 시연 영상 파일(구글 드라이브 접속 안 되는 것에 대비)
+├── requirements.txt            # Python 의존성 목록
+├── .gitignore                  # Git 추적 제외 설정
+├── LICENSE                     # MIT License
+└── README.md                   # 프로젝트 설명
 ```
 
 `walk.js`는 초기 개발 기록이며 현재 지도 템플릿은 실시간 이동, 보호자, 미리보기별로 분리된 스크립트를 사용합니다.
@@ -410,8 +415,8 @@ GitHub에서 해당 저장소를 내려받거나 제출된 ZIP 파일을 압축 
 프로젝트 루트 폴더에서 아래 명령을 차례대로 실행합니다. 가상환경을 직접 호출하므로 별도의 PowerShell 실행 정책 변경 없이 진행할 수 있습니다.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install Flask==3.1.3
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
 ```
 
@@ -419,7 +424,7 @@ python -m venv .venv
 
 ```bash
 python3 -m venv .venv
-.venv/bin/python -m pip install Flask==3.1.3
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python app.py
 ```
 
@@ -428,8 +433,6 @@ python3 -m venv .venv
 - 메인 화면: [http://127.0.0.1:5001](http://127.0.0.1:5001)
 - 보호자 화면: [http://127.0.0.1:5001/walk?mode=guardian](http://127.0.0.1:5001/walk?mode=guardian)
 - 미리보기: [http://127.0.0.1:5001/walk?mode=demo](http://127.0.0.1:5001/walk?mode=demo)
-
-미리보기는 스마트폰 위치 권한이나 Tailscale 설치 없이 노트북에서 실행할 수 있습니다. 지도 표시 및 서버와의 통신을 위해 Flask 실행 상태와 인터넷 연결을 유지합니다.
 
 서버 실행을 종료하려면 실행 중인 터미널에서 `Ctrl+C`를 누릅니다.
 
@@ -493,9 +496,9 @@ SoloWalk는 브라우저에서 위치 정보를 수집하므로 스마트폰에�
 
 본 시연에서는 실제 112 신고를 진행하지 않고, 신고에 필요한 정보를 확인하고 복사하는 과정까지 검증하였습니다.
 
-## 10.1 가상 이동 시연 영상
+## 10.1 시연 영상
 
-### 시연 1. 정상 이동(약간의 이탈주의 포함)
+### 시연 1. 정상 이동 (약간의 이탈주의 포함)
 
 - 예정 경로를 따라 이동하며 정상 상태를 유지합니다.
 - 목적지에 도착하면 도착 안내와 도착 완료 버튼이 표시됩니다.
@@ -530,13 +533,13 @@ SoloWalk는 브라우저에서 위치 정보를 수집하므로 스마트폰에�
 
 ### 미리보기 페이지 
 
+| 보호자 페이지 미리보기 |
 | :---: |
 | [▶ 시연 영상 보기](https://drive.google.com/file/d/1JNSm4b7TJRLR1Uc1yJrstrLd_DxvDxaH/view?usp=drive_link) |
 ---
 
-## 10.2 실제 스마트폰 연동 검증
+## 10.2 프로젝트 실행 및 연동 검증
 
-<!-- 추가로 촬영한 실제 스마트폰 연동 영상 또는 스크린샷이 있다면 여기에 첨부하세요. -->
 
 | 검증 항목 | 결과 |
 | --- | --- |
@@ -551,6 +554,8 @@ SoloWalk는 브라우저에서 위치 정보를 수집하므로 스마트폰에�
 | iPhone 셀룰러 데이터 접속 | Tailscale HTTPS 주소로 접속 및 보호자 지도 위치 갱신 확인 |
 
 API 및 경로 판정 테스트는 제출 예정 소스코드에서 Flask 테스트 클라이언트와 가상 좌표를 사용하여 확인했습니다. 화면 동작 및 아이폰 위치 공유 결과는 개발 과정의 브라우저와 실제 기기 테스트에 기반합니다. 실제 등록 경로 전체를 걸으며 도착을 검증하는 현장 실험과 스마트폰 정지 중 장시간 갱신 여부는 추가 검증 대상입니다.
+
+| GitHub 배포본 실행 검증 | ZIP 다운로드 후 새로운 Python 가상환경을 생성하고 `requirements.txt` 기반 라이브러리 설치 및 주요 기능 정상 동작 확인 |
 
 ## 11. 한계 및 향후 개선 방향
 
@@ -583,6 +588,16 @@ API 및 경로 판정 테스트는 제출 예정 소스코드에서 Flask 테스
 | [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) | 브라우저 프로필 데이터 저장 |
 | [MDN Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) | 신고 문구 복사 |
 | [Tailscale Serve 공식 문서](https://tailscale.com/docs/features/tailscale-serve) | 테스트 네트워크 내 HTTPS 서버 연결 |
+
+### 라이선스
+
+본 프로젝트는 MIT License에 따라 공개됩니다.
+
+자세한 내용은 [LICENSE](LICENSE) 파일을 참고해 주세요.
+
+Copyright (c) 2026 yangdohee
+
 ### 개발 지원 도구
 
 - [OpenAI ChatGPT](https://chatgpt.com/): 코드 구현, 오류 분석 및 디버깅 지원
+  
