@@ -486,54 +486,46 @@ SoloWalk는 브라우저에서 위치 정보를 수집하므로 스마트폰에�
 
 본 시연에서는 실제 112 신고를 진행하지 않고, 신고에 필요한 정보를 확인하고 복사하는 과정까지 검증하였습니다.
 
-### 10.1 가상 이동 시연 영상
+## 10.1 가상 이동 시연 영상
 
-#### 시연 1. 정상 이동(약간의 이탈주의 포함)
+### 시연 1. 정상 이동(약간의 이탈주의 포함)
 
 - 예정 경로를 따라 이동하며 정상 상태를 유지합니다.
 - 목적지에 도착하면 도착 안내와 도착 완료 버튼이 표시됩니다.
 
-**보호자 화면** 
-
-[▶ 시연 영상 보기](https://drive.google.com/file/d/1MdqYhg1M1HNRWE7hJ9E_mnCb_4SNo02C/view?usp=drive_link)
-
-**보행자 화면**
-
-[▶ 시연 영상 보기](https://drive.google.com/file/d/1Ylqtkwf2aZQqXEMxK3IcYAdFAR_rpyJW/view?usp=drive_link)
+| 보호자 화면 | 보행자 화면 |
+| :---: | :---: |
+| [▶ 시연 영상 보기](https://drive.google.com/file/d/1MdqYhg1M1HNRWE7hJ9E_mnCb_4SNo02C/view?usp=drive_link) | [▶ 시연 영상 보기](https://drive.google.com/file/d/1Ylqtkwf2aZQqXEMxK3IcYAdFAR_rpyJW/view?usp=drive_link) |
+---
 
 
-#### 시연 2. 의도적으로 경로 이탈 후 정상 복귀
+### 시연 2. 의도적으로 경로 이탈 후 정상 복귀
 
 - 정상 이동 → 경로 확인 중 → 경로 이탈 주의 → 정상 복귀 → 도착 순서로 진행합니다.
 - 경로에 복귀했을 때 주의 배너가 정상 상태로 돌아오는지 확인할 수 있습니다.
 
-**보호자 화면**
-
-[▶ 시연 영상 보기](https://drive.google.com/file/d/1gN3X8lOPfiseCKc23yhlhfq7H7a-lule/view?usp=drive_link)
-
-**보행자 화면**
-
-[▶ 시연 영상 보기](https://drive.google.com/file/d/1ZWiKQx7doeX76Z1z8_Rna6vbvyQfRvhR/view?usp=drive_link)
+| 보호자 화면 | 보행자 화면 |
+| :---: | :---: |
+| [▶ 시연 영상 보기](https://drive.google.com/file/d/1gN3X8lOPfiseCKc23yhlhfq7H7a-lule/view?usp=drive_link) | [▶ 시연 영상 보기](https://drive.google.com/file/d/1ZWiKQx7doeX76Z1z8_Rna6vbvyQfRvhR/view?usp=drive_link) |
+---
 
 
-#### 시연 3. 지속적인 경로 이탈 -> 신고 메세지 복사까지 
+### 시연 3. 지속적인 경로 이탈 -> 신고 메세지 복사까지 
 
 - 정상 이동 → 경로 확인 중 → 경로 이탈 주의 → 경로 이탈 확인 상태로 진행합니다.
 - 신고 정보 확인, 당일 옷차림 입력, 신고 문구 복사 및 위치 수신 지연 안내를 확인할 수 있습니다.
 
-**보호자 화면**
+| 보호자 화면 | 보행자 화면 |
+| :---: | :---: |
+| [▶ 시연 영상 보기](https://drive.google.com/file/d/1yUjAe53ILrTV7xKhG2g53kDTK08lwQJa/view?usp=drive_link) | [▶ 시연 영상 보기](https://drive.google.com/file/d/1wkiEz5afm5NlNp7sYaTR8Gj-5PmXme5Q/view?usp=drive_link) |
+---
 
-[▶ 시연 영상 보기](https://drive.google.com/file/d/1yUjAe53ILrTV7xKhG2g53kDTK08lwQJa/view?usp=drive_link)
 
-**보행자 화면**
-
-[▶ 시연 영상 보기](https://drive.google.com/file/d/1wkiEz5afm5NlNp7sYaTR8Gj-5PmXme5Q/view?usp=drive_link)
-
-#### 미리보기 페이지 
+### 미리보기 페이지 
 
 [▶ 시연 영상 보기](https://drive.google.com/file/d/1JNSm4b7TJRLR1Uc1yJrstrLd_DxvDxaH/view?usp=drive_link)
 
-### 10.2 실제 스마트폰 연동 검증
+## 10.2 실제 스마트폰 연동 검증
 
 <!-- 추가로 촬영한 실제 스마트폰 연동 영상 또는 스크린샷이 있다면 여기에 첨부하세요. -->
 
