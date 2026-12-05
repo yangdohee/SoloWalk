@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoloWalk · 목적지 선택</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="choose-route-page">
+  <main class="choose-route-content">
+    <h1 class="choose-route-title">SoloWalk</h1>
+    <h2 id="choose-route-heading" class="choose-route-heading">어디로 가시나요?</h2>
+
+    <nav class="choose-route-list" aria-labelledby="choose-route-heading">
+      {% for route_id, route in routes.items() %}
+        <a class="choose-route-button"
+           href="{{ url_for('walk', mode='live', route=route_id) }}">
+          {{ route["name"] }}
+        </a>
+      {% endfor %}
+    </nav>
+
+    <a class="choose-route-button choose-route-home" href="{{ url_for('home') }}">
+      홈으로
+    </a>
+  </main>
+</body>
+</html>

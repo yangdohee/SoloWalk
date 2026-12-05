@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoloWalk · 이동 지도</title>
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">  
+  <style>
+    body {
+      margin: 24px;
+      font-family: system-ui, sans-serif;
+      background: #f4f7fb;
+    }
+
+    #map {
+      height: 70vh;
+      border-radius: 16px;
+    }
+    
+  </style>
+</head>
+<body>
+  <h1>병원에 가는 중이에요</h1>
+
+    <div class="walk-controls">
+    <button id="replay-walk" type="button">이동 시연 시작</button>
+
+    <div id="demo-controls" hidden>
+      <p>가상 이동으로 보호자 알림을 체험해 보세요.</p>
+      <button type="button" data-scenario="normal">정상 도착</button>
+      <button type="button" data-scenario="return">이탈 주의 후 복귀</button>
+      <button type="button" data-scenario="deviation">지속 이탈</button>
+    </div>
+
+    <p id="walk-status" role="status">출발 전</p>
+
+    <div id="guardian-actions" hidden>
+      <a href="/guardian/profile">프로필</a>
+      <button id="open-report" type="button" hidden>신고 정보 확인</button>
+    </div>
+  </div>
+
+  <dialog id="guardian-report" aria-labelledby="report-title">
+  <h2 id="report-title">경찰에 전달할 정보</h2>
+  <p>어르신의 안전을 확인할 수 없거나 긴급한 도움이 필요하면 112에 신고하세요.</p>
+
+  <label for="report-clothing">오늘 확인한 옷차림</label>
+  <input id="report-clothing" maxlength="100" placeholder="예: 남색 점퍼, 회색 바지">
+
+  <p id="report-location"></p>
+  <p id="report-person"></p>
+  <p id="report-description"></p>
+
+  <form method="dialog">
+    <button id="copy-report" type="button">내용 복사</button>
+    <button type="submit">닫기</button>
+  </form>
+  <p id="copy-report-status" role="status"></p>
+  </dialog>
+
+  <p id="guardian-location" hidden></p>
+  <div class="walk-map">
+  <div id="map" 
+  data-route='{{ planned_route | tojson }}'  
+  data-destination-name="{{ destination_name }}"></div>
+
+  <button id="arrival-button" type="button" hidden>
+    <span>도착 완료</span>
+    <small id="arrival-home-label" hidden>메인 홈으로 이동</small>
+  </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='walk_api.js') }}"></script>
+  <script src="{{ url_for('static', filename='walk_live.js') }}"></script>
+  <script src="{{ url_for('static', filename='guardian_report.js') }}"></script>
+  <script src="{{ url_for('static', filename='walk_guardian.js') }}"></script>
+  <script src="{{ url_for('static', filename='walk_demo.js') }}"></script>
+  <script>
+
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("mode");
+
+    if (mode === "live") {
+      document.body.classList.add("live-walk-page");
+      const title = document.querySelector("h1");
+      title.textContent = "SoloWalk";
+      title.classList.add("site-title");
+    }
+    const map = L.map("map");
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    //출발지점부터 목적지까지 이을 좌표(임의로 지정한 테스트 좌표)
+    const plannedRoute = JSON.parse(document.getElementById("map").dataset.route);
+
+    const routeLine = L.polyline(plannedRoute, {
+      color: "#64748b",
+      weight: 5,
+      dashArray: "8 10",
+      lineCap: "round"
+    }).addTo(map);
+
+    const startMarker = L.marker(plannedRoute[0])
+    .addTo(map)
+    .bindTooltip("집", { permanent: true, direction: "right" });
+
+    const destinationLabel = document.createElement("span");
+    destinationLabel.textContent = document.getElementById("map").dataset.destinationName;
+
+
+    const destinationMarker = L.marker(plannedRoute[plannedRoute.length - 1])
+    .addTo(map)
+    .bindTooltip(destinationLabel, { permanent: true, direction: "right" });
+    //지정한 경로를 기준으로 지도를 확대해서 경로가 한눈에 보이게 설정
+    map.fitBounds(routeLine.getBounds(), {
+      padding: [48, 48],
+      maxZoom: 18
+    });
+    //보행로 좌표 찍기 
+    map.on("click", (event) => {
+    const { lat, lng } = event.latlng;
+
+    L.popup()
+      .setLatLng(event.latlng)
+      .setContent(`[${lat.toFixed(6)}, ${lng.toFixed(6)}]`)
+      .openOn(map);
+    });
+
+    
+
+    if (mode === "live") {
+      setupLiveWalk(map);
+    } else if (mode === "guardian") {
+      if (!params.get("walk_id")) {
+        routeLine.remove();
+        startMarker.remove();
+        destinationMarker.remove();
+      }
+      setupGuardianWalk(map, params.get("walk_id"), {
+        routeLine,
+        startMarker,
+        destinationMarker
+      });
+    } else {
+      setupWalkReplay(map, plannedRoute);
+    }
+
+  </script>
+</body>
+</html>

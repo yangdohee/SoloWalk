@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoloWalk · 어르신 프로필</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="guardian-profile-page">
+  <header>
+    <h1 class="site-title">SoloWalk</h1>
+  </header>
+
+  <main class="profile-panel">
+    <h2>어르신 프로필</h2>
+    <p class="profile-note">
+      이 브라우저에 저장되며, 보호자 화면의 신고 안내에 사용돼요.
+    </p>
+
+    <form id="profile-form">
+      <div class="profile-fields">
+        <label>
+          성함
+          <input name="name" maxlength="40">
+        </label>
+
+        <label>
+          나이(만)
+          <input name="age" type="number" min="0" max="130">
+        </label>
+
+        <label class="profile-wide">
+          신체 특징 · 보행 보조기
+          <textarea name="features" maxlength="150" rows="2"></textarea>
+        </label>
+
+        <label class="profile-wide">
+          발견 시 참고할 건강·의사소통 정보
+          <textarea name="health" maxlength="150" rows="2"></textarea>
+        </label>
+      </div>
+
+      <div class="profile-actions">
+        <p id="profile-status" role="status"></p>
+        <button type="submit">등록</button>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const storageKey = "solowalk.guardianProfile";
+    const form = document.getElementById("profile-form");
+    const status = document.getElementById("profile-status");
+
+    try {
+      const profile = JSON.parse(localStorage.getItem(storageKey)) || {};
+      for (const field of ["name", "age", "features", "health"]) {
+        form.elements.namedItem(field).value = profile[field] ?? "";
+      }
+    } catch {
+      status.textContent = "저장된 프로필을 불러오지 못했어요.";
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const profile = Object.fromEntries(
+        [...new FormData(form)].map(([key, value]) => [key, value.trim()])
+      );
+
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(profile));
+        status.textContent = "프로필을 저장했어요.";
+
+        const previousPage = document.referrer ? new URL(document.referrer) : null;
+        const fromGuardian =
+          previousPage?.origin === window.location.origin &&
+          previousPage.pathname === "/walk" &&
+          previousPage.searchParams.get("mode") === "guardian";
+
+        window.location.replace(
+          fromGuardian ? previousPage.href : "/walk?mode=guardian"
+        );
+      } catch {
+        status.textContent = "프로필을 저장하지 못했어요.";
+      }
+    });
+  </script>
+</body>
+</html>

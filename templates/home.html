@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoloWalk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="home-page">
+  <main class="home-content">
+    <h1 class="site-title">SoloWalk</h1>
+    <p class="home-message">오늘도 안전한 보행길을 바라요</p>
+
+    <form class="home-actions" action="{{ url_for('walk') }}" method="get">
+      <button class="home-button home-button-primary"
+        type="submit"
+        formaction="{{ url_for('choose_walk_route') }}">이동하기</button>
+      <button class="home-button" type="button"
+              onclick="window.open('/walk?mode=guardian', 'soloWalkGuardian', 'popup,width=600,height=600')">
+        보호자 화면
+      </button>
+      <button class="home-button"
+              type="submit" name="mode" value="demo">미리보기</button>
+    </form>
+  </main>
+</body>
+</html>
