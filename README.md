@@ -69,7 +69,7 @@ SoloWalk는 독립적인 이동이 가능한 어르신을 대상으로, 이러�
 | 경로 복귀 처리 | 예정 경로에 다시 접근하면 정상 이동 상태로 전환합니다. |
 | 위치 수신 지연 감지 | 새 위치 수신이 중단되면 마지막 위치와 수신 시각을 표시합니다. |
 | 도착 확인 | 목적지 주변에서 연속적으로 위치를 확인한 뒤 어르신이 도착 완료 버튼을 누르면 외출을 종료합니다. |
-| 보호자 프로필 | 어르신의 성함, 나이, 신체적 특징, 건강 및 의사소통 정보를 등록합니다. |
+| 보행자 프로필 등록 | 어르신의 성함, 나이, 신체적 특징, 건강 및 의사소통 정보를 등록합니다. |
 | 신고 정보 지원 | 이탈 확인 시 마지막 위치, 프로필, 당일 옷차림을 조합한 신고 문구를 복사할 수 있습니다. |
 | 가상 이동 시연 | 실제 이동 없이 정상 이동, 이탈 후 복귀, 지속 이탈을 체험할 수 있습니다. |
 
@@ -193,7 +193,7 @@ flowchart TD
 | 이탈 후 복귀 | 경로 확인 중 및 주의 상태를 거친 뒤 예정 경로로 복귀하고 도착합니다. |
 | 경로 이탈 | 경로 확인 중, 주의, 이탈 확인 상태를 순차적으로 표시하며 신고 정보 확인을 지원합니다. 재생 종료 후에는 위치 수신 지연을 시연합니다. |
 
-미리보기의 프로필은 시연용 가상 인물 정보이며 편집이 제한됩니다. 실제 외출 세션 및 보호자 프로필과 독립적으로 동작합니다.
+미리보기의 프로필은 시연용 가상 인물 정보이며 편집이 제한됩니다. 실제 외출 세션 및 보행자 프로필과 독립적으로 동작합니다.
 
 접속 경로: `/walk?mode=demo`
 
@@ -344,7 +344,7 @@ flowchart LR
 | OpenStreetMap | 지도 타일 및 지도 데이터 |
 | Geolocation API | 실제 위치 측정 |
 | Fetch API | 서버와 위치·판정 데이터 송수신 |
-| localStorage | 보호자 브라우저의 프로필 저장 |
+| localStorage | 보호자 브라우저의 보행자 프로필 저장 |
 | Clipboard API | 신고 문구 복사 |
 | Tailscale Serve | 서로 다른 네트워크에서의 스마트폰 HTTPS 접속 |
 
@@ -585,7 +585,7 @@ API 및 경로 판정 테스트는 제출 예정 소스코드에서 Flask 테스
 | [OpenStreetMap 타일 사용 정책](https://operations.osmfoundation.org/policies/tiles/) | 지도 타일 이용 조건 |
 | [MDN Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API) | 브라우저 위치 정보 수집 |
 | [MDN Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) | 비동기 HTTP 통신 |
-| [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) | 브라우저 프로필 데이터 저장 |
+| [MDN localStorage](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) | 브라우저에 보행자 프로필 데이터 저장 |
 | [MDN Clipboard API](https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText) | 신고 문구 복사 |
 | [Tailscale Serve 공식 문서](https://tailscale.com/docs/features/tailscale-serve) | 테스트 네트워크 내 HTTPS 서버 연결 |
 
