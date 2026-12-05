@@ -495,12 +495,11 @@ SoloWalk는 브라우저에서 위치 정보를 수집하므로 스마트폰에�
 
 **보호자 화면** 
 
-[▶ 미리보기 시연 영상](<videos/정상이동(약간의 경로 이탈 포함)-1.mp4>)
-<video controls src="videos/정상이동(약간의 경로 이탈 포함)-1.mp4" title="Title"></video>
+[▶ 시연 영상 보기](https://drive.google.com/file/d/1MdqYhg1M1HNRWE7hJ9E_mnCb_4SNo02C/view?usp=drive_link)
 
 **보행자 화면**
 
-<video controls src="videos/정상이동_보행자-1.mp4" title="Title"></video>
+[▶ 시연 영상 보기](https://drive.google.com/file/d/1Ylqtkwf2aZQqXEMxK3IcYAdFAR_rpyJW/view?usp=drive_link)
 
 
 #### 시연 2. 의도적으로 경로 이탈 후 정상 복귀
@@ -510,11 +509,11 @@ SoloWalk는 브라우저에서 위치 정보를 수집하므로 스마트폰에�
 
 **보호자 화면**
 
-<video controls src="videos/이탈주의후정상도착-1.mp4" title="Title"></video>
+[▶ 시연 영상 보기](https://drive.google.com/file/d/1gN3X8lOPfiseCKc23yhlhfq7H7a-lule/view?usp=drive_link)
 
 **보행자 화면**
 
-<video controls src="videos/보행자 경로이탈주의-1.mp4" title="Title"></video>
+[▶ 시연 영상 보기](https://drive.google.com/file/d/1ZWiKQx7doeX76Z1z8_Rna6vbvyQfRvhR/view?usp=drive_link)
 
 
 #### 시연 3. 지속적인 경로 이탈 -> 신고 메세지 복사까지 
@@ -524,15 +523,15 @@ SoloWalk는 브라우저에서 위치 정보를 수집하므로 스마트폰에�
 
 **보호자 화면**
 
-<video controls src="videos/경로이탈확인후신고까지-1.mp4" title="Title"></video>
+[▶ 시연 영상 보기](https://drive.google.com/file/d/1yUjAe53ILrTV7xKhG2g53kDTK08lwQJa/view?usp=drive_link)
 
 **보행자 화면**
 
-<video controls src="videos/폰, 경로이탈확인-1.mp4" title="Title"></video>
+[▶ 시연 영상 보기](https://drive.google.com/file/d/1wkiEz5afm5NlNp7sYaTR8Gj-5PmXme5Q/view?usp=drive_link)
 
 #### 미리보기 페이지 
 
-<video controls src="videos/미리보기영상-1.mp4" title="Title"></video>
+[▶ 시연 영상 보기](https://drive.google.com/file/d/1JNSm4b7TJRLR1Uc1yJrstrLd_DxvDxaH/view?usp=drive_link)
 
 ### 10.2 실제 스마트폰 연동 검증
 
